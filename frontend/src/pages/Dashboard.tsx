@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import "../styles/dashboard.css";
-
+// Improve dashboard user experience
 function Dashboard() {
   const navigate = useNavigate();
 
