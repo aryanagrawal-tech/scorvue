@@ -23,6 +23,7 @@ app.use(express.json());
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/interview", require("./routes/interviewRoutes"));
 app.use("/api/coding", require("./routes/codingRoutes"));
+app.use("/api/coding", require("./routes/codingRoutes"));
 
 app.get("/", (req, res) => {
     res.json({
