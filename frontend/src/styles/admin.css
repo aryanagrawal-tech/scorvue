@@ -1,0 +1,339 @@
+
+
+/* =========================================
+   SCORVUE ADMIN PANEL
+   Dark Blue Theme
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ADMIN AUTHENTICATION
+   Legacy Admin Login / OTP Classes
+========================================= */
+
+.admin-auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: #07111f;
+  color: #ffffff;
+}
+
+.admin-auth-card {
+  width: 100%;
+  max-width: 470px;
+  padding: 40px;
+  background: #0c1a2b;
+  border: 1px solid #1c3048;
+  border-radius: 16px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 35px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.admin-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.admin-brand-highlight {
+  color: #3b82f6;
+}
+
+.admin-heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.admin-welcome-text {
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.admin-heading h1 {
+  margin: 10px 0;
+  font-size: 30px;
+}
+
+.admin-heading p:last-child {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-input-group {
+  margin-bottom: 20px;
+}
+
+.admin-input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-input-group input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid #26384d;
+  border-radius: 10px;
+  outline: none;
+  background: #07111f;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.admin-input-group input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.admin-otp-input {
+  text-align: center;
+  font-size: 24px !important;
+  font-weight: 700;
+  letter-spacing: 8px;
+}
+
+.admin-login-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-login-btn:hover {
+  background: #2563eb;
+}
+
+.admin-login-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.admin-otp-icon {
+  margin-bottom: 20px;
+  color: #60a5fa;
+  font-size: 35px;
+  text-align: center;
+}
+
+.admin-back-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid #26384d;
+  border-radius: 10px;
+  background: transparent;
+  color: #60a5fa;
+  cursor: pointer;
+}
+
+.admin-back-btn:hover {
+  background: #172d49;
+}
+
+.admin-login-footer {
+  margin-top: 25px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.admin-login-footer a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.admin-security-note {
+  margin-top: 25px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================
+   ADMIN DASHBOARD
+   Matching User Dashboard Theme
+========================================= */
+
+.admin-description {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: -15px;
+  margin-bottom: 22px;
+}
+
+/* =========================================
+   REGISTERED USERS TABLE
+========================================= */
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #0c1a2b;
+  border: 1px solid #1c3048;
+  border-radius: 16px;
+}
+
+.admin-users-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.admin-users-table th {
+  padding: 18px 20px;
+  background: #0a1627;
+  color: #60a5fa;
+  text-align: left;
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 1px solid #1c3048;
+}
+
+.admin-users-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #1c3048;
+  white-space: nowrap;
+}
+
+.admin-users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-users-table tbody tr:hover {
+  background: #0e2036;
+}
+
+.admin-username {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* =========================================
+   USER EMAIL VERIFICATION STATUS
+========================================= */
+
+.admin-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-status.verified {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.admin-status.pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+/* =========================================
+   LOADING / EMPTY / ERROR MESSAGES
+========================================= */
+
+.admin-message,
+.admin-error {
+  padding: 30px;
+  background: #0c1a2b;
+  border: 1px solid #1c3048;
+  border-radius: 16px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 14px;
+}
+
+.admin-error {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+/* =========================================
+   ADMIN DASHBOARD FOOTER
+========================================= */
+
+.dashboard-footer {
+  margin-top: 45px;
+  padding: 20px 0;
+  color: #475569;
+  font-size: 12px;
+  text-align: center;
+  border-top: 1px solid #1c3048;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .admin-auth-card {
+    padding: 32px;
+  }
+
+  .admin-table-wrapper {
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-auth-card {
+    padding: 25px 20px;
+  }
+
+  .admin-heading h1 {
+    font-size: 26px;
+  }
+
+  .admin-description {
+    font-size: 13px;
+  }
+
+  .admin-message,
+  .admin-error {
+    padding: 22px 15px;
+  }
+
+  .dashboard-footer {
+    margin-top: 30px;
+  }
+}
