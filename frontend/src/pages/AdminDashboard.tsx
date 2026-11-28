@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import "../styles/dashboard.css";
 import "../styles/admin.css";
 
+// Improve ui of admin dashboard
+
 interface User {
   _id: string;
   username: string;
