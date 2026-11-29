@@ -54,6 +54,7 @@ function MockInterview() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("scorvueToken")}`,
           },
           body: JSON.stringify({
             category,
@@ -73,12 +74,12 @@ function MockInterview() {
       console.log("Interview Result:", data);
 
       alert(
-        `Interview completed!\n\nScore: ${data.score}%\n\n${data.feedback}`,
+        `Interview completed!\n\nScore: ${data.result.score}%\n\n${data.result.feedback}`,
       );
 
       setResult({
-        score: data.score,
-        feedback: data.feedback,
+        score: data.result.score,
+        feedback: data.result.feedback,
       });
 
       localStorage.setItem("mockInterviewCompleted", "true");

@@ -23,8 +23,7 @@ function Login() {
   // FORGOT PASSWORD STATES
   // =========================
 
-  const [showForgotPassword, setShowForgotPassword] =
-    useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   const [forgotStep, setForgotStep] = useState(2);
 
@@ -34,8 +33,7 @@ function Login() {
 
   const [newPassword, setNewPassword] = useState("");
 
-  const [confirmNewPassword, setConfirmNewPassword] =
-    useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
 
   // =========================
   // LOGIN
@@ -53,7 +51,7 @@ function Login() {
       setLoading(true);
 
       const response = await fetch(
-         "http://localhost:5000/api/auth/login",
+        "http://localhost:5000/api/auth/login",
         //"https://kjl9w4s4-5000.inc1.devtunnels.ms/api/auth/login",
         {
           method: "POST",
@@ -64,7 +62,7 @@ function Login() {
             username,
             password,
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -75,17 +73,16 @@ function Login() {
       }
 
       alert(
-         "OTP successfully sent.\nPlease check your spam folder if you don't receive the OTP in your inbox."
+        "OTP successfully sent.\nPlease check your spam folder if you don't receive the OTP in your inbox.",
       );
 
       setOtp("");
       setShowOTP(true);
-
     } catch (error) {
       console.error("Login error:", error);
 
       alert(
-        "Unable to connect to the server. Please make sure the backend is running."
+        "Unable to connect to the server. Please make sure the backend is running.",
       );
     } finally {
       setLoading(false);
@@ -108,7 +105,7 @@ function Login() {
       setLoading(true);
 
       const response = await fetch(
-         "http://localhost:5000/api/auth/verify-login-otp",
+        "http://localhost:5000/api/auth/verify-login-otp",
         // "https://kjl9w4s4-5000.inc1.devtunnels.ms/api/auth/verify-login-otp",
         {
           method: "POST",
@@ -119,7 +116,7 @@ function Login() {
             username,
             otp,
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -131,15 +128,13 @@ function Login() {
 
       // Login successful
 
-      localStorage.setItem(
-        "scorvueLoggedIn",
-        "true"
-      );
+      localStorage.setItem("scorvueLoggedIn", "true");
 
-      localStorage.setItem(
-        "scorvueUsername",
-        username
-      );
+      localStorage.setItem("scorvueUsername", username);
+
+      localStorage.setItem("scorvueToken", data.token);
+
+      localStorage.setItem("scorvueUserId", data.user.id);
 
       setShowOTP(false);
       setOtp("");
@@ -147,17 +142,12 @@ function Login() {
       alert("Login successful!");
 
       navigate("/dashboard");
-
     } catch (error) {
-      console.error(
-        "OTP verification error:",
-        error
-      );
+      console.error("OTP verification error:", error);
 
       alert(
-        "Unable to connect to the server. Please make sure the backend is running."
+        "Unable to connect to the server. Please make sure the backend is running.",
       );
-
     } finally {
       setLoading(false);
     }
@@ -178,7 +168,7 @@ function Login() {
       setLoading(true);
 
       const response = await fetch(
-         "http://localhost:5000/api/auth/forgot-password",
+        "http://localhost:5000/api/auth/forgot-password",
         //"https://kjl9w4s4-5000.inc1.devtunnels.ms/api/auth/forgot-password",
 
         {
@@ -189,7 +179,7 @@ function Login() {
           body: JSON.stringify({
             username,
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -202,25 +192,18 @@ function Login() {
       // Store registered email internally
       setForgotEmail(data.email);
 
-      alert(
-        "OTP successfully sent to your registered Gmail"
-      );
+      alert("OTP successfully sent to your registered Gmail");
 
       // Directly open OTP step
       setForgotOtp("");
       setForgotStep(2);
       setShowForgotPassword(true);
-
     } catch (error) {
-      console.error(
-        "Forgot password error:",
-        error
-      );
+      console.error("Forgot password error:", error);
 
       alert(
-        "Unable to connect to the server. Please make sure the backend is running."
+        "Unable to connect to the server. Please make sure the backend is running.",
       );
-
     } finally {
       setLoading(false);
     }
@@ -230,9 +213,7 @@ function Login() {
   // VERIFY FORGOT PASSWORD OTP
   // =========================
 
-  const handleForgotOTP = async (
-    e: React.FormEvent
-  ) => {
+  const handleForgotOTP = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (forgotOtp.length !== 6) {
@@ -244,7 +225,7 @@ function Login() {
       setLoading(true);
 
       const response = await fetch(
-         "http://localhost:5000/api/auth/verify-forgot-password-otp",
+        "http://localhost:5000/api/auth/verify-forgot-password-otp",
         // "https://kjl9w4s4-5000.inc1.devtunnels.ms/api/auth/forgot-password",
         {
           method: "POST",
@@ -255,7 +236,7 @@ function Login() {
             email: forgotEmail,
             otp: forgotOtp,
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -269,17 +250,12 @@ function Login() {
 
       // Move to password reset step
       setForgotStep(3);
-
     } catch (error) {
-      console.error(
-        "Forgot password OTP error:",
-        error
-      );
+      console.error("Forgot password OTP error:", error);
 
       alert(
-        "Unable to connect to the server. Please make sure the backend is running."
+        "Unable to connect to the server. Please make sure the backend is running.",
       );
-
     } finally {
       setLoading(false);
     }
@@ -289,9 +265,7 @@ function Login() {
   // RESET PASSWORD
   // =========================
 
-  const handleResetPassword = async (
-    e: React.FormEvent
-  ) => {
+  const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!newPassword || !confirmNewPassword) {
@@ -300,9 +274,7 @@ function Login() {
     }
 
     if (newPassword.length < 6) {
-      alert(
-        "Password must be at least 6 characters"
-      );
+      alert("Password must be at least 6 characters");
       return;
     }
 
@@ -315,7 +287,7 @@ function Login() {
       setLoading(true);
 
       const response = await fetch(
-         "http://localhost:5000/api/auth/reset-password",
+        "http://localhost:5000/api/auth/reset-password",
         // "https://kjl9w4s4-5000.inc1.devtunnels.ms/api/auth/reset-password",
         {
           method: "POST",
@@ -328,7 +300,7 @@ function Login() {
             newPassword,
             confirmPassword: confirmNewPassword,
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -339,7 +311,7 @@ function Login() {
       }
 
       alert(
-        "Password reset successfully. Please login with your new password."
+        "Password reset successfully. Please login with your new password.",
       );
 
       // Close forgot password popup
@@ -354,17 +326,12 @@ function Login() {
 
       // Clear old password
       setPassword("");
-
     } catch (error) {
-      console.error(
-        "Reset password error:",
-        error
-      );
+      console.error("Reset password error:", error);
 
       alert(
-        "Unable to connect to the server. Please make sure the backend is running."
+        "Unable to connect to the server. Please make sure the backend is running.",
       );
-
     } finally {
       setLoading(false);
     }
@@ -386,33 +353,22 @@ function Login() {
 
   return (
     <div className="auth-page">
-
       {/* =========================
           LEFT INFORMATION SECTION
       ========================= */}
 
       <div className="auth-info">
-
         <div className="brand">
-
-          <div className="brand-icon">
-            S
-          </div>
+          <div className="brand-icon">S</div>
 
           <span>
             SCOR
-            <span className="brand-highlight">
-              VUE
-            </span>
+            <span className="brand-highlight">VUE</span>
           </span>
-
         </div>
 
         <div className="info-content">
-
-          <p className="small-heading">
-            WELCOME BACK
-          </p>
+          <p className="small-heading">WELCOME BACK</p>
 
           <h1>
             Prepare.
@@ -423,58 +379,32 @@ function Login() {
           </h1>
 
           <p className="info-text">
-            Continue your career preparation
-            journey with SCORVUE. Practice
-            interviews, coding challenges and
-            improve your resume.
+            Continue your career preparation journey with SCORVUE. Practice
+            interviews, coding challenges and improve your resume.
           </p>
 
           <div className="feature-list">
-
             <div className="feature-item">
+              <div className="feature-icon">✓</div>
 
-              <div className="feature-icon">
-                ✓
-              </div>
-
-              <span>
-                Practice AI Mock Interviews
-              </span>
-
+              <span>Practice AI Mock Interviews</span>
             </div>
 
             <div className="feature-item">
+              <div className="feature-icon">✓</div>
 
-              <div className="feature-icon">
-                ✓
-              </div>
-
-              <span>
-                Improve Your Coding Skills
-              </span>
-
+              <span>Improve Your Coding Skills</span>
             </div>
 
             <div className="feature-item">
+              <div className="feature-icon">✓</div>
 
-              <div className="feature-icon">
-                ✓
-              </div>
-
-              <span>
-                Analyze Your Resume
-              </span>
-
+              <span>Analyze Your Resume</span>
             </div>
-
           </div>
-
         </div>
 
-        <p className="copyright">
-          © 2026 SCORVUE
-        </p>
-
+        <p className="copyright">© 2026 SCORVUE</p>
       </div>
 
       {/* =========================
@@ -482,101 +412,63 @@ function Login() {
       ========================= */}
 
       <div className="auth-form-section">
-
         <div className="auth-form-card">
-
           {/* MOBILE LOGO */}
 
           <div className="mobile-brand">
-
-            <div className="brand-icon">
-              S
-            </div>
+            <div className="brand-icon">S</div>
 
             <span>
               SCOR
-              <span className="brand-highlight">
-                VUE
-              </span>
+              <span className="brand-highlight">VUE</span>
             </span>
-
           </div>
 
           {/* HEADING */}
 
           <div className="form-heading">
+            <p className="welcome-text">WELCOME BACK</p>
 
-            <p className="welcome-text">
-              WELCOME BACK
-            </p>
+            <h2>Sign in to SCORVUE</h2>
 
-            <h2>
-              Sign in to SCORVUE
-            </h2>
-
-            <p>
-              Enter your credentials to continue
-              your career preparation.
-            </p>
-
+            <p>Enter your credentials to continue your career preparation.</p>
           </div>
 
           {/* LOGIN FORM */}
 
           <form onSubmit={handleLogin}>
-
             {/* USERNAME */}
 
             <div className="input-group">
-
-              <label>
-                Username
-              </label>
+              <label>Username</label>
 
               <div className="input-wrapper">
-
-                <span className="input-icon">
-                  ◉
-                </span>
+                <span className="input-icon">◉</span>
 
                 <input
                   type="text"
                   placeholder="Enter your username"
                   value={username}
-                  onChange={(e) =>
-                    setUsername(e.target.value)
-                  }
+                  onChange={(e) => setUsername(e.target.value)}
                 />
-
               </div>
-
             </div>
 
             {/* PASSWORD */}
 
             <div className="input-group">
-
-              <label>
-                Password
-              </label>
+              <label>Password</label>
 
               <div className="input-wrapper">
-
-                <span className="input-icon">
-                  ◆
-                </span>
+                <span className="input-icon">◆</span>
 
                 <input
                   type="password"
                   placeholder="Enter your password"
                   value={password}
-                  onChange={(e) =>
-                    setPassword(e.target.value)
-                  }
+                  onChange={(e) => setPassword(e.target.value)}
                 />
-
               </div>
-
             </div>
 
             {/* FORGOT PASSWORD */}
@@ -588,7 +480,6 @@ function Login() {
                 marginBottom: "20px",
               }}
             >
-
               <button
                 type="button"
                 onClick={handleForgotPassword}
@@ -605,29 +496,15 @@ function Login() {
               >
                 Forgot Password?
               </button>
-
             </div>
 
             {/* LOGIN BUTTON */}
 
-            <button
-              className="login-btn"
-              type="submit"
-              disabled={loading}
-            >
+            <button className="login-btn" type="submit" disabled={loading}>
+              {loading ? "Please wait..." : "Login"}
 
-              {loading
-                ? "Please wait..."
-                : "Login"}
-
-              {!loading && (
-                <span>
-                  →
-                </span>
-              )}
-
+              {!loading && <span>→</span>}
             </button>
-
           </form>
 
           {/* DIVIDER */}
@@ -639,17 +516,10 @@ function Login() {
           {/* REGISTER LINK */}
 
           <p className="register-text">
-
             Don't have an account?
-
-            <Link to="/register">
-              Register
-            </Link>
-
+            <Link to="/register">Register</Link>
           </p>
-
         </div>
-
       </div>
 
       {/* =========================
@@ -661,9 +531,7 @@ function Login() {
           otp={otp}
           setOtp={setOtp}
           onSubmit={handleOTP}
-          onClose={() =>
-            setShowOTP(false)
-          }
+          onClose={() => setShowOTP(false)}
           loading={loading}
         />
       )}
@@ -674,9 +542,7 @@ function Login() {
 
       {showForgotPassword && (
         <div className="otp-overlay">
-
           <div className="otp-card">
-
             {/* CLOSE BUTTON */}
 
             <button
@@ -693,28 +559,18 @@ function Login() {
 
             {forgotStep === 2 && (
               <>
-                <div className="otp-circle">
-                  ✉
-                </div>
+                <div className="otp-circle">✉</div>
 
-                <p className="otp-label">
-                  TWO-STEP VERIFICATION
-                </p>
+                <p className="otp-label">TWO-STEP VERIFICATION</p>
 
-                <h2>
-                  Verify OTP
-                </h2>
+                <h2>Verify OTP</h2>
 
                 <p className="otp-description">
-                  We've sent a 6-digit verification
-                  code to your registered Gmail
-                  address.
+                  We've sent a 6-digit verification code to your registered
+                  Gmail address.
                 </p>
 
-                <form
-                  onSubmit={handleForgotOTP}
-                >
-
+                <form onSubmit={handleForgotOTP}>
                   <input
                     className="otp-input"
                     type="text"
@@ -723,12 +579,7 @@ function Login() {
                     placeholder="000000"
                     value={forgotOtp}
                     onChange={(e) =>
-                      setForgotOtp(
-                        e.target.value.replace(
-                          /\D/g,
-                          ""
-                        )
-                      )
+                      setForgotOtp(e.target.value.replace(/\D/g, ""))
                     }
                     autoFocus
                   />
@@ -736,30 +587,15 @@ function Login() {
                   <button
                     className="login-btn"
                     type="submit"
-                    disabled={
-                      loading ||
-                      forgotOtp.length !== 6
-                    }
+                    disabled={loading || forgotOtp.length !== 6}
                   >
+                    {loading ? "Verifying..." : "Verify OTP"}
 
-                    {loading
-                      ? "Verifying..."
-                      : "Verify OTP"}
-
-                    {!loading && (
-                      <span>
-                        →
-                      </span>
-                    )}
-
+                    {!loading && <span>→</span>}
                   </button>
-
                 </form>
 
-                <p className="otp-footer">
-                  Enter the OTP sent to your Gmail
-                </p>
-
+                <p className="otp-footer">Enter the OTP sent to your Gmail</p>
               </>
             )}
 
@@ -767,129 +603,80 @@ function Login() {
                 RESET PASSWORD STEP
             ========================= */}
 
-{forgotStep === 3 && (
-  <>
-    <div className="reset-icon">
-      🔒
-    </div>
+            {forgotStep === 3 && (
+              <>
+                <div className="reset-icon">🔒</div>
 
-    <div className="form-heading reset-heading">
+                <div className="form-heading reset-heading">
+                  <p className="welcome-text">RESET PASSWORD</p>
 
-      <p className="welcome-text">
-        RESET PASSWORD
-      </p>
+                  <h2>Create a new password</h2>
 
-      <h2>
-        Create a new password
-      </h2>
+                  <p>Enter a new password for your SCORVUE account.</p>
+                </div>
 
-      <p>
-        Enter a new password for your
-        SCORVUE account.
-      </p>
+                <form onSubmit={handleResetPassword}>
+                  {/* NEW PASSWORD */}
 
-    </div>
+                  <div className="input-group">
+                    <label>New Password</label>
 
-    <form onSubmit={handleResetPassword}>
+                    <div className="input-wrapper">
+                      <span className="input-icon">◆</span>
 
-      {/* NEW PASSWORD */}
+                      <input
+                        type="password"
+                        placeholder="Enter your new password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                      />
+                    </div>
+                  </div>
 
-      <div className="input-group">
+                  {/* CONFIRM PASSWORD */}
 
-        <label>
-          New Password
-        </label>
+                  <div className="input-group">
+                    <label>Confirm Password</label>
 
-        <div className="input-wrapper">
+                    <div className="input-wrapper">
+                      <span className="input-icon">◆</span>
 
-          <span className="input-icon">
-            ◆
-          </span>
+                      <input
+                        type="password"
+                        placeholder="Confirm your new password"
+                        value={confirmNewPassword}
+                        onChange={(e) => setConfirmNewPassword(e.target.value)}
+                      />
+                    </div>
+                  </div>
 
-          <input
-            type="password"
-            placeholder="Enter your new password"
-            value={newPassword}
-            onChange={(e) =>
-              setNewPassword(e.target.value)
-            }
-          />
+                  {/* RESET BUTTON */}
 
-        </div>
+                  <button
+                    className="login-btn"
+                    type="submit"
+                    disabled={loading}
+                  >
+                    {loading ? "Resetting..." : "Reset Password"}
 
-      </div>
+                    {!loading && <span>→</span>}
+                  </button>
+                </form>
 
+                {/* BACK TO LOGIN */}
 
-      {/* CONFIRM PASSWORD */}
-
-      <div className="input-group">
-
-        <label>
-          Confirm Password
-        </label>
-
-        <div className="input-wrapper">
-
-          <span className="input-icon">
-            ◆
-          </span>
-
-          <input
-            type="password"
-            placeholder="Confirm your new password"
-            value={confirmNewPassword}
-            onChange={(e) =>
-              setConfirmNewPassword(
-                e.target.value
-              )
-            }
-          />
-
-        </div>
-
-      </div>
-
-
-      {/* RESET BUTTON */}
-
-      <button
-        className="login-btn"
-        type="submit"
-        disabled={loading}
-      >
-
-        {loading
-          ? "Resetting..."
-          : "Reset Password"}
-
-        {!loading && (
-          <span>
-            →
-          </span>
-        )}
-
-      </button>
-
-    </form>
-
-
-    {/* BACK TO LOGIN */}
-
-    <button
-      type="button"
-      className="back-login-btn"
-      onClick={closeForgotPassword}
-    >
-      ← Back to Login
-    </button>
-
-  </>
-)}
+                <button
+                  type="button"
+                  className="back-login-btn"
+                  onClick={closeForgotPassword}
+                >
+                  ← Back to Login
+                </button>
+              </>
+            )}
           </div>
-
         </div>
       )}
-
     </div>
   );
 }
