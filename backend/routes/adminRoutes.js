@@ -4,7 +4,11 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const nodemailer = require("nodemailer");
 const { randomInt } = require("crypto");
+
 const User = require("../models/User");
+const InterviewResult = require("../models/InterviewResult");
+const CodingSubmission = require("../models/CodingSubmission");
+const ResumeAnalysis = require("../models/ResumeAnalysis");
 
 const router = express.Router();
 
@@ -20,7 +24,7 @@ const transporter = nodemailer.createTransport({
     }
 });
 
-// ADMIN LOGIN: Verify username and password, then send OTP
+// ADMIN LOGIN
 router.post("/login", async (req, res) => {
     try {
         const { username, password } = req.body;
@@ -187,6 +191,45 @@ router.get("/users", verifyAdmin, async (req, res) => {
 
         return res.status(500).json({
             message: "Unable to fetch users"
+        });
+    }
+});
+
+// GET ALL USERS' PRACTICE ACTIVITY
+router.get("/activity", verifyAdmin, async (req, res) => {
+    try {
+        const interviews = await InterviewResult.find()
+            .populate("userId", "username email")
+            .sort({ createdAt: -1 })
+            .lean();
+
+        const codingSubmissions = await CodingSubmission.find()
+            .populate("userId", "username email")
+            .sort({ createdAt: -1 })
+            .lean();
+
+        const resumeAnalyses = await ResumeAnalysis.find()
+            .populate("userId", "username email")
+            .sort({ createdAt: -1 })
+            .lean();
+
+        return res.status(200).json({
+            message: "User practice activity fetched successfully",
+
+            totalInterviews: interviews.length,
+            totalCodingSubmissions: codingSubmissions.length,
+            totalResumeAnalyses: resumeAnalyses.length,
+
+            interviews,
+            codingSubmissions,
+            resumeAnalyses
+        });
+
+    } catch (error) {
+        console.error("Admin activity error:", error);
+
+        return res.status(500).json({
+            message: "Unable to fetch user practice activity"
         });
     }
 });

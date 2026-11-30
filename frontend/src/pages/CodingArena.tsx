@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/coding.css";
@@ -49,53 +50,52 @@ function CodingArena() {
 
   const question = questions[selectedQuestion];
 
-const submitCode = async () => {
-  if (code.trim() === "") {
-    alert("Please write your code first.");
-    return;
-  }
-
-  try {
-    const response = await fetch(
-      "http://localhost:5000/api/coding/submit",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          question: question.title,
-          code: code,
-        }),
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      alert(data.message || "Something went wrong");
+  const submitCode = async () => {
+    if (code.trim() === "") {
+      alert("Please write your code first.");
       return;
     }
 
-    setResult(
-      `${data.message} Score: ${data.score}%`
-    );
-
-    if (data.passed) {
-      localStorage.setItem(
-        "codingCompleted",
-        "true"
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/coding/submit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("scorvueToken")}`,
+          },
+          body: JSON.stringify({
+            question: question.title,
+            code: code,
+          }),
+        }
       );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message || "Something went wrong");
+        return;
+      }
+
+      console.log("Coding Submission:", data);
+
+      setResult(
+        `${data.message} Score: ${data.result.score}%`
+      );
+
+      if (data.result.passed) {
+        localStorage.setItem("codingCompleted", "true");
+      }
+
+    } catch (error) {
+      console.error("Coding submission error:", error);
+
+      alert("Unable to connect to the backend server.");
     }
+  };
 
-  } catch (error) {
-    console.error("Coding submission error:", error);
-
-    alert(
-      "Unable to connect to the backend server."
-    );
-  }
-};
   return (
     <div className="coding-page">
 

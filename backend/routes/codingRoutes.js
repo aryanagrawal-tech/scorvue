@@ -1,8 +1,10 @@
 const express = require("express");
+const CodingSubmission = require("../models/CodingSubmission");
+const verifyUser = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-router.post("/submit", async (req, res) => {
+router.post("/submit", verifyUser, async (req, res) => {
     try {
         const { question, code } = req.body;
 
@@ -12,7 +14,6 @@ router.post("/submit", async (req, res) => {
             });
         }
 
-        // Basic checking for college project
         const codeLength = code.trim().length;
 
         let passed = false;
@@ -21,24 +22,27 @@ router.post("/submit", async (req, res) => {
             passed = true;
         }
 
-        if (passed) {
-            return res.status(200).json({
-                message: "Test cases passed successfully",
-                passed: true,
-                score: 100
-            });
-        }
+        const score = passed ? 100 : 0;
+
+        const submission = await CodingSubmission.create({
+            userId: req.user.userId,
+            question,
+            code,
+            passed,
+            score
+        });
 
         return res.status(200).json({
-            message: "Test cases failed",
-            passed: false,
-            score: 0
+            message: passed
+                ? "Submission saved successfully"
+                : "Submission saved, but test cases failed",
+            result: submission
         });
 
     } catch (error) {
-        console.error("Coding error:", error);
+        console.error("Coding submission error:", error);
 
-        res.status(500).json({
+        return res.status(500).json({
             message: "Server error"
         });
     }

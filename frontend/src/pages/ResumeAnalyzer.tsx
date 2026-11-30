@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/resume.css";
@@ -10,6 +11,8 @@ function ResumeAnalyzer() {
     score: number;
     suggestions: string[];
   } | null>(null);
+
+  const [loading, setLoading] = useState(false);
 
   const handleFileChange = (
     event: React.ChangeEvent<HTMLInputElement>
@@ -29,7 +32,7 @@ function ResumeAnalyzer() {
     setResult(null);
   };
 
-  const analyzeResume = () => {
+  const analyzeResume = async () => {
     if (!file) {
       alert("Please upload your resume first.");
       return;
@@ -62,15 +65,49 @@ function ResumeAnalyzer() {
       "Use clear and concise project descriptions.",
     ];
 
-    setResult({
-      score,
-      suggestions,
-    });
+    setLoading(true);
 
-    localStorage.setItem(
-      "resumeCompleted",
-      "true"
-    );
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/resume/save",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("scorvueToken")}`,
+          },
+          body: JSON.stringify({
+            fileName: file.name,
+            score,
+            suggestions,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message || "Unable to save resume analysis");
+        return;
+      }
+
+      console.log("Resume Analysis:", data);
+
+      setResult({
+        score: data.result.score,
+        suggestions: data.result.suggestions,
+      });
+
+      localStorage.setItem("resumeCompleted", "true");
+
+    } catch (error) {
+      console.error("Resume analysis error:", error);
+
+      alert("Unable to connect to the backend server.");
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -139,8 +176,9 @@ function ResumeAnalyzer() {
         <button
           className="analyze-btn"
           onClick={analyzeResume}
+          disabled={loading}
         >
-          Analyze Resume →
+          {loading ? "Saving..." : "Analyze Resume →"}
         </button>
 
       </div>
